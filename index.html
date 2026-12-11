@@ -50,13 +50,11 @@
             color: var(--text-main); 
         }
 
-        /* Scrollbars elegantes y finas */
         .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-        /* Estética corporativa avanzada con CSS */
         header { 
             background: linear-gradient(135deg, #090d16 0%, #0f172a 100%);
             box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.2);
@@ -68,11 +66,10 @@
             border: 1px solid var(--border-color); 
             border-radius: 1.25rem; 
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -2px rgba(0, 0, 0, 0.02); 
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+            transition: box-shadow 0.2s ease, border-color 0.2s ease; 
         }
         .card-modern:hover { 
-            box-shadow: 0 12px 24px -4px rgba(0, 0, 0, 0.06), 0 4px 6px -2px rgba(0, 0, 0, 0.03); 
-            transform: translateY(-2px); 
+            box-shadow: 0 10px 20px -4px rgba(0, 0, 0, 0.06); 
             border-color: #cbd5e1;
         }
 
@@ -85,7 +82,6 @@
             box-shadow: 0 2px 4px rgba(0,0,0,0.02);
         }
 
-        /* Estilizado de Tablas */
         table th { 
             font-weight: 700; 
             letter-spacing: 0.03em; 
@@ -98,7 +94,6 @@
             background-color: #f1f5f9 !important; 
         }
 
-        /* Inputs y Botones con micro-interacciones */
         button, input, select {
             transition: all 0.2s ease;
         }
@@ -397,7 +392,6 @@
 
         <!-- SECCIÓN 3: ESTADO SITUACIONAL DE LAS INVERSIONES -->
         <div id="view-situacional" class="tab-content hidden space-y-6">
-            <!-- Barra de Filtros: Mes y Departamento -->
             <div class="card-modern p-5 flex flex-col lg:flex-row items-center justify-between gap-4">
                 <div class="flex items-center space-x-3 w-full lg:w-auto">
                     <div class="p-2.5 bg-emerald-50 text-emerald-600 rounded-xl shrink-0 shadow-sm">
@@ -411,7 +405,7 @@
                 <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto justify-start lg:justify-end">
                     <div class="w-full sm:w-auto">
                         <select id="filter-mes-culminacion" onchange="filterCulminados()" class="text-xs px-4 py-2.5 border border-slate-200 rounded-xl bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-emerald-500 font-semibold text-slate-700 w-full sm:w-auto cursor-pointer">
-                            <option value="">Todos los meses (2026)</option>
+                            <option value="">Todos los meses</option>
                             <option value="0">Enero</option>
                             <option value="1">Febrero</option>
                             <option value="2">Marzo</option>
@@ -434,15 +428,14 @@
                 </div>
             </div>
 
-            <!-- Gráfico Único de Culminados -->
             <div id="estado-situacional" class="grid grid-cols-1 gap-6">
                 <div class="card-modern p-6 flex flex-col justify-between">
                     <div>
                         <h3 class="text-base font-extrabold text-slate-900 mb-1 flex items-center gap-2.5">
                             <div class="p-2 bg-emerald-50 text-emerald-600 rounded-xl"><i class="fa-solid fa-chart-bar"></i></div>
-                            Proyectos Culminados por Mes (Año 2026)
+                            Proyectos Culminados por Mes (Según Fecha de Término Real)
                         </h3>
-                        <p class="text-xs text-slate-400 mb-6">Distribución mensual según la fecha de término real de los proyectos (Haga clic en una columna para ver el detalle emergente)</p>
+                        <p class="text-xs text-slate-400 mb-6">Distribución mensual según la fecha de término real registrada (Haga clic en una columna para ver el detalle emergente)</p>
                         <div class="h-80 sm:h-96 w-full relative">
                             <canvas id="statusMonthlyCulminadosChart"></canvas>
                         </div>
@@ -450,7 +443,6 @@
                 </div>
             </div>
 
-            <!-- Tabla de Proyectos Culminados (Estado_Situacional) -->
             <div class="card-modern overflow-hidden">
                 <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
@@ -480,7 +472,6 @@
                 </div>
             </div>
 
-            <!-- Matriz Situacional Tradicional con PIM 2026 -->
             <div class="card-modern overflow-hidden">
                 <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
@@ -546,7 +537,6 @@
                 </div>
             </div>
 
-            <!-- Gráficos Analíticos por Proyecto (Todos los Departamentos) -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <div class="lg:col-span-7 card-modern p-6 flex flex-col justify-between">
                     <div>
@@ -575,7 +565,6 @@
                 </div>
             </div>
 
-            <!-- Tabla de Proyectos CUI -->
             <div class="card-modern overflow-hidden">
                 <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
@@ -599,9 +588,9 @@
                                 <th class="p-3.5 bg-slate-50">DEPARTAMENTO</th>
                                 <th class="p-3.5 text-right bg-slate-50">PIM2026</th>
                                 <th class="p-3.5 text-right bg-slate-50">Dev.Acum</th>
-                                <th class="p-3.5 text-right bg-slate-50">MEF OCT</th>
-                                <th class="p-3.5 text-right bg-slate-50">PROY OCT</th>
-                                <th class="p-3.5 pr-5 text-right bg-slate-50">DEVENG OCT</th>
+                                <th class="p-3.5 text-right bg-slate-50">MEF SET</th>
+                                <th class="p-3.5 text-right bg-slate-50">PROY SET</th>
+                                <th class="p-3.5 pr-5 text-right bg-slate-50">DEVENG SET</th>
                             </tr>
                         </thead>
                         <tbody id="tbody-proyectos" class="divide-y divide-slate-100 font-mono text-slate-600"></tbody>
@@ -610,7 +599,6 @@
                 <div id="paginacion-controles" class="p-5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50/50 text-xs font-medium"></div>
             </div>
 
-            <!-- Texto institucional y notas solicitadas fuera de la tabla -->
             <div class="card-modern p-5 text-xs text-slate-500 space-y-1.5">
                 <p class="font-semibold text-slate-700">Elaborado por la Sub Unidad de Seguimiento y Evaluación - Unidad de Planeamiento y Presupuesto</p>
                 <p class="font-bold text-slate-900 pt-0.5">Nota:</p>
@@ -623,7 +611,6 @@
     <!-- Modal Emergente de Proyectos Culminados del Mes -->
     <div id="modal-culminados-mes" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 hidden transition-opacity duration-300">
         <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden transform transition-all scale-100">
-            <!-- Header Modal -->
             <div class="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-900 text-white">
                 <div class="flex items-center space-x-3">
                     <div class="p-2.5 bg-emerald-500/20 text-emerald-400 rounded-xl border border-emerald-500/30">
@@ -639,7 +626,6 @@
                 </button>
             </div>
 
-            <!-- Contenido Modal: Tabla Fila por Fila -->
             <div class="p-6 overflow-y-auto overflow-x-auto custom-scrollbar flex-grow space-y-4">
                 <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200/80 rounded-xl p-3.5 text-xs text-emerald-950 font-semibold">
                     <span id="modal-subheading">Total de proyectos: 0</span>
@@ -662,7 +648,6 @@
                 </div>
             </div>
 
-            <!-- Footer Modal -->
             <div class="p-4 border-t border-slate-100 bg-slate-50 flex justify-end">
                 <button onclick="closeModalCulminados()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs px-5 py-2.5 rounded-xl transition font-semibold shadow-md active:scale-95 cursor-pointer">
                     Cerrar
@@ -684,14 +669,17 @@
     </footer>
 
     <script>
-        // Registrar el plugin DataLabels globalmente para que esté disponible en todos los gráficos
-        Chart.register(ChartDataLabels);
+        if (typeof ChartDataLabels !== 'undefined') {
+            Chart.register(ChartDataLabels);
+        }
 
         const SPREADSHEET_ID = '1pt7ALP0KCF0mN4oZsTY__w1aDM-AQNMHgi431nN74HE';
         let charts = {};
         let rawProyectosData = [];
+        let filteredProyectosData = [];
         let rawCulminadosData = [];
-        
+        let isSyncing = false;
+
         let paginaActual = 1;
         const proyectosPorPagina = 15;
 
@@ -702,15 +690,24 @@
                 btn.classList.add('text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-100/80', 'font-semibold');
             });
 
-            document.getElementById('view-' + tabName).classList.remove('hidden');
+            const targetView = document.getElementById('view-' + tabName);
             const activeBtn = document.getElementById('tab-btn-' + tabName);
-            activeBtn.classList.remove('text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-100/80', 'font-semibold');
-            activeBtn.classList.add('bg-sky-600', 'text-white', 'shadow-md', 'shadow-sky-600/30', 'font-bold');
+            if (targetView) targetView.classList.remove('hidden');
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-600', 'hover:text-slate-900', 'hover:bg-slate-100/80', 'font-semibold');
+                activeBtn.classList.add('bg-sky-600', 'text-white', 'shadow-md', 'shadow-sky-600/30', 'font-bold');
+            }
+
+            Object.values(charts).forEach(chart => {
+                if (chart && typeof chart.resize === 'function') {
+                    chart.resize();
+                }
+            });
         }
 
         function parseNum(val) {
             if (val === null || val === undefined) return 0;
-            if (typeof val === 'number') return val;
+            if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
             let s = String(val).trim().replace(/[S\/\$\%\s]/g, '');
             if (!s || s === '-') return 0;
             if (s.includes('.') && s.includes(',')) {
@@ -724,95 +721,162 @@
             } else if (s.includes('.')) {
                 if ((s.match(/\./g) || []).length > 1) s = s.replace(/\./g, '');
             }
-            return parseFloat(s) || 0;
+            const parsed = parseFloat(s);
+            return Number.isFinite(parsed) ? parsed : 0;
+        }
+
+        function normalizeKey(str) {
+            return String(str || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .trim()
+                .replace(/\s+/g, '_')
+                .toUpperCase();
+        }
+
+        function getField(obj, candidates) {
+            if (!obj) return undefined;
+            for (const key of candidates) {
+                if (obj[key] !== undefined && obj[key] !== null && String(obj[key]).trim() !== '') {
+                    return obj[key];
+                }
+            }
+            return undefined;
         }
 
         function fetchSheetDataJSONP(sheetName) {
             return new Promise((resolve, reject) => {
-                const callbackName = 'gvizCallback_' + sheetName.replace(/[^a-zA-Z0-9]/g, '') + '_' + Math.floor(Math.random() * 100000);
+                const callbackName = 'gvizCallback_' + sheetName.replace(/[^a-zA-Z0-9]/g, '') + '_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+                let settled = false;
+                const script = document.createElement('script');
+
+                const cleanup = () => {
+                    clearTimeout(timeoutId);
+                    try { delete window[callbackName]; } catch (e) {}
+                    if (script && script.parentNode) {
+                        script.parentNode.removeChild(script);
+                    }
+                };
+
+                const timeoutId = setTimeout(() => {
+                    if (!settled) {
+                        settled = true;
+                        cleanup();
+                        reject(new Error(`Tiempo de espera agotado en ${sheetName}`));
+                    }
+                }, 15000);
+
                 window[callbackName] = function(json) {
-                    delete window[callbackName];
-                    document.body.removeChild(script);
+                    if (settled) return;
+                    settled = true;
+                    cleanup();
                     if (!json || !json.table) {
-                        reject('Respuesta inválida de Google Sheets');
+                        reject(new Error(`Respuesta inválida en ${sheetName}`));
                         return;
                     }
-                    const cols = json.table.cols.map(c => c ? (c.label || c.id) : '');
-                    const rows = json.table.rows.map(row => {
-                        let obj = {};
-                        if (row && row.c) {
+                    const cols = (json.table.cols || []).map(c => c ? (c.label || c.id || '') : '');
+                    const rows = (json.table.rows || []).map(row => {
+                        const obj = {};
+                        if (row && Array.isArray(row.c)) {
                             row.c.forEach((cell, idx) => {
                                 const rawKey = cols[idx] || `col_${idx}`;
-                                const cleanKey = String(rawKey).trim().replace(/\s+/g, '_').toUpperCase();
-                                obj[cleanKey] = cell ? (cell.v !== undefined ? cell.v : cell.f) : null;
-                                obj[rawKey] = obj[cleanKey];
+                                const cleanKey = normalizeKey(rawKey);
+                                const val = cell ? (cell.v !== undefined && cell.v !== null ? cell.v : cell.f) : null;
+                                if (cleanKey) obj[cleanKey] = val;
+                                if (rawKey) obj[rawKey] = val;
                             });
                         }
                         return obj;
                     });
                     resolve(rows);
                 };
-                const script = document.createElement('script');
+
                 script.src = `https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/gviz/tq?tqx=responseHandler:${callbackName}&sheet=${encodeURIComponent(sheetName)}`;
                 script.onerror = function() {
-                    delete window[callbackName];
-                    document.body.removeChild(script);
-                    reject('Error de red');
+                    if (settled) return;
+                    settled = true;
+                    cleanup();
+                    reject(new Error(`Error de red al consultar ${sheetName}`));
                 };
                 document.body.appendChild(script);
             });
         }
 
         async function loadDashboardData() {
+            if (isSyncing) return;
+            isSyncing = true;
+
             const syncIcon = document.getElementById('sync-icon');
             const syncStatus = document.getElementById('sync-status');
             if (syncIcon) syncIcon.classList.add('fa-spin');
             if (syncStatus) syncStatus.innerText = 'Actualizando...';
 
-            try {
-                const [mensualData, unidadesData, situacionalTablaData, situacionalGraficoData, proyectosData] = await Promise.all([
-                    fetchSheetDataJSONP('Ejecucion_Mensual'),
-                    fetchSheetDataJSONP('Unidades_Ejecutoras'),
-                    fetchSheetDataJSONP('Estado_Inversion'),
-                    fetchSheetDataJSONP('Estado_Situacional'),
-                    fetchSheetDataJSONP('Proyectos_CUI')
-                ]);
+            const results = await Promise.allSettled([
+                fetchSheetDataJSONP('Ejecucion_Mensual'),
+                fetchSheetDataJSONP('Unidades_Ejecutoras'),
+                fetchSheetDataJSONP('Estado_Inversion'),
+                fetchSheetDataJSONP('Estado_Situacional'),
+                fetchSheetDataJSONP('Proyectos_CUI')
+            ]);
 
-                renderMensual(mensualData);
-                renderUnidades(unidadesData);
-                renderSituacional(situacionalTablaData, situacionalGraficoData);
-                renderProyectos(proyectosData);
+            const [mensualRes, unidadesRes, estInvRes, estSitRes, proyRes] = results;
+            let errorCount = 0;
 
-                if (syncStatus) syncStatus.innerText = 'Sincronizado';
-                if (syncIcon) syncIcon.classList.remove('fa-spin');
-            } catch (err) {
-                console.error("Error al cargar Google Sheets:", err);
-                if (syncStatus) syncStatus.innerText = 'Error de Sincronización';
-                if (syncIcon) syncIcon.classList.remove('fa-spin');
+            if (mensualRes.status === 'fulfilled') {
+                try { renderMensual(mensualRes.value); } catch (e) { errorCount++; console.error(e); }
+            } else { errorCount++; console.warn(mensualRes.reason); }
+
+            if (unidadesRes.status === 'fulfilled') {
+                try { renderUnidades(unidadesRes.value); } catch (e) { errorCount++; console.error(e); }
+            } else { errorCount++; console.warn(unidadesRes.reason); }
+
+            if (estInvRes.status === 'fulfilled' || estSitRes.status === 'fulfilled') {
+                try {
+                    renderSituacional(
+                        estInvRes.status === 'fulfilled' ? estInvRes.value : [],
+                        estSitRes.status === 'fulfilled' ? estSitRes.value : []
+                    );
+                } catch (e) { errorCount++; console.error(e); }
+                if (estInvRes.status === 'rejected') errorCount++;
+                if (estSitRes.status === 'rejected') errorCount++;
+            } else { errorCount += 2; }
+
+            if (proyRes.status === 'fulfilled') {
+                try { renderProyectos(proyRes.value); } catch (e) { errorCount++; console.error(e); }
+            } else { errorCount++; console.warn(proyRes.reason); }
+
+            if (syncIcon) syncIcon.classList.remove('fa-spin');
+            if (syncStatus) {
+                if (errorCount === 0) {
+                    syncStatus.innerText = 'Sincronizado';
+                } else if (errorCount < 5) {
+                    syncStatus.innerText = 'Parcial';
+                } else {
+                    syncStatus.innerText = 'Sin conexión';
+                }
             }
+
+            isSyncing = false;
         }
 
         const fmtNum = num => Math.round(parseNum(num)).toLocaleString('es-PE');
 
-        function getBadgeStyle(val, isPercentage = false) {
+        function getBadgeStyle(val) {
             let num = parseNum(val);
             if (num > 0 && num <= 1) num = num * 100;
             const formattedPct = num.toFixed(1) + '%';
-            
+
             let dotColor = 'bg-red-500';
             let badgeClass = 'bg-red-100 text-red-800 border-red-200';
-            
+
             if (num > 66) {
                 dotColor = 'bg-emerald-500';
                 badgeClass = 'bg-emerald-100 text-emerald-800 border-emerald-200';
             } else if (num > 30 && num <= 66) {
                 dotColor = 'bg-amber-500';
                 badgeClass = 'bg-amber-100 text-amber-800 border-amber-200';
-            } else {
-                dotColor = 'bg-red-500';
-                badgeClass = 'bg-red-100 text-red-800 border-red-200';
             }
-            
+
             return {
                 text: formattedPct,
                 html: `<span class="inline-flex items-center gap-1.5 border px-2.5 py-1 rounded-full text-xs font-bold shadow-sm ${badgeClass}"><span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span>${formattedPct}</span>`
@@ -821,43 +885,42 @@
 
         function renderMensual(data) {
             const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'Oct', 'Nov', 'Dic'];
-            let rowMeta = data.find(d => String(d.Descripcion || Object.values(d)[0]).includes('Meta')) || {};
-            let rowProy = data.find(d => String(d.Descripcion || Object.values(d)[0]).includes('Proyeccion')) || {};
-            let rowReal = data.find(d => String(d.Descripcion || Object.values(d)[0]).includes('Real')) || {};
+            const rowMeta = data.find(d => String(d.DESCRIPCION || Object.values(d)[0] || '').toLowerCase().includes('meta')) || {};
+            const rowProy = data.find(d => String(d.DESCRIPCION || Object.values(d)[0] || '').toLowerCase().includes('proyeccion')) || {};
+            const rowReal = data.find(d => String(d.DESCRIPCION || Object.values(d)[0] || '').toLowerCase().includes('real')) || {};
 
-            const metaVals = months.map(m => parseNum(rowMeta[m]));
-            const proyVals = months.map(m => parseNum(rowProy[m]));
-            const realVals = months.map(m => parseNum(rowReal[m]));
+            const metaVals = months.map(m => parseNum(rowMeta[m.toUpperCase()] ?? rowMeta[m]));
+            const proyVals = months.map(m => parseNum(rowProy[m.toUpperCase()] ?? rowProy[m]));
+            const realVals = months.map(m => parseNum(rowReal[m.toUpperCase()] ?? rowReal[m]));
 
-            const totMetaExcel = rowMeta['Total'] !== undefined && rowMeta['Total'] !== null && rowMeta['Total'] !== '' ? parseNum(rowMeta['Total']) : null;
-            const totProyExcel = rowProy['Total'] !== undefined && rowProy['Total'] !== null && rowProy['Total'] !== '' ? parseNum(rowProy['Total']) : 185.14;
-            const totRealExcel = rowReal['Total'] !== undefined && rowReal['Total'] !== null && rowReal['Total'] !== '' ? parseNum(rowReal['Total']) : 133.46;
+            const totMetaExcel = rowMeta.TOTAL !== undefined && rowMeta.TOTAL !== null && rowMeta.TOTAL !== '' ? parseNum(rowMeta.TOTAL) : null;
+            const totProyExcel = rowProy.TOTAL !== undefined && rowProy.TOTAL !== null && rowProy.TOTAL !== '' ? parseNum(rowProy.TOTAL) : proyVals.reduce((a, b) => a + b, 0);
+            const totRealExcel = rowReal.TOTAL !== undefined && rowReal.TOTAL !== null && rowReal.TOTAL !== '' ? parseNum(rowReal.TOTAL) : realVals.reduce((a, b) => a + b, 0);
 
-            const totProy = proyVals.reduce((a, b) => a + b, 0);
-            const totReal = realVals.reduce((a, b) => a + b, 0);
-
-            if (document.getElementById('legend-total-real')) document.getElementById('legend-total-real').innerText = `S/ ${(totRealExcel || totReal).toFixed(2)} MM`;
-            if (document.getElementById('legend-total-proy')) document.getElementById('legend-total-proy').innerText = `S/ ${(totProyExcel || totProy).toFixed(2)} MM`;
+            const legendReal = document.getElementById('legend-total-real');
+            const legendProy = document.getElementById('legend-total-proy');
+            if (legendReal) legendReal.innerText = `S/ ${totRealExcel.toFixed(2)} MM`;
+            if (legendProy) legendProy.innerText = `S/ ${totProyExcel.toFixed(2)} MM`;
 
             const tbody = document.getElementById('tbody-mensual');
             if (tbody) {
-                tbody.innerHTML = `
-                    <tr class="hover:bg-slate-50 transition">
+                tbody.innerHTML = [
+                    `<tr class="hover:bg-slate-50 transition">
                         <td class="p-3.5 pl-5 font-sans font-semibold text-slate-800">Meta MEF*</td>
                         ${metaVals.map(v => `<td class="p-3.5 text-right">${v ? v.toFixed(2) : '-'}</td>`).join('')}
                         <td class="p-3.5 text-right pr-5 font-bold bg-slate-50 font-sans text-slate-900">${totMetaExcel !== null ? totMetaExcel.toFixed(2) : '-'}</td>
-                    </tr>
-                    <tr class="hover:bg-amber-50/40 bg-amber-50/20 text-amber-900">
+                    </tr>`,
+                    `<tr class="hover:bg-amber-50/40 bg-amber-50/20 text-amber-900">
                         <td class="p-3.5 pl-5 font-sans font-semibold">Proyección Ejecución**</td>
                         ${proyVals.map(v => `<td class="p-3.5 text-right">${v ? v.toFixed(2) : '-'}</td>`).join('')}
                         <td class="p-3.5 text-right pr-5 font-bold bg-amber-100/60 font-sans text-amber-950">${totProyExcel.toFixed(2)}</td>
-                    </tr>
-                    <tr class="hover:bg-emerald-50/40 bg-emerald-50/20 text-emerald-900 font-semibold">
+                    </tr>`,
+                    `<tr class="hover:bg-emerald-50/40 bg-emerald-50/20 text-emerald-900 font-semibold">
                         <td class="p-3.5 pl-5 font-sans">Ejecución Real</td>
                         ${realVals.map(v => `<td class="p-3.5 text-right text-emerald-700">${v ? v.toFixed(2) : '-'}</td>`).join('')}
                         <td class="p-3.5 text-right pr-5 font-bold bg-emerald-100/60 font-sans text-emerald-950">${totRealExcel.toFixed(2)}</td>
-                    </tr>
-                `;
+                    </tr>`
+                ].join('');
             }
 
             if (charts.monthly) charts.monthly.destroy();
@@ -873,10 +936,10 @@
                             { label: 'Ejecutado Real (S/ MM)', data: realVals.map(v => v || null), backgroundColor: '#10b981', borderRadius: 6, order: 3 }
                         ]
                     },
-                    options: { 
-                        responsive: true, 
-                        maintainAspectRatio: false, 
-                        plugins: { 
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
                             legend: { display: true },
                             datalabels: {
                                 anchor: 'end',
@@ -885,7 +948,7 @@
                                 color: '#475569',
                                 formatter: (val) => val ? val.toFixed(1) : ''
                             }
-                        } 
+                        }
                     }
                 });
             }
@@ -894,30 +957,30 @@
         function renderUnidades(data) {
             const tbody = document.getElementById('tbody-unidades');
             if (!tbody) return;
-            tbody.innerHTML = '';
 
             let sumPim = 0, sumDev = 0, sumCert = 0, sumGir = 0, sumComp = 0, sumInv = 0;
             const dotColors = ['bg-sky-500', 'bg-indigo-500', 'bg-amber-500', 'bg-emerald-500', 'bg-purple-500', 'bg-teal-500'];
             const hexColors = ['#0ea5e9', '#6366f1', '#f59e0b', '#10b981', '#a855f7', '#14b8a6'];
+            const rowsHtml = [];
 
             data.forEach((row, index) => {
-                const unidad = row.Unidad || row[Object.keys(row)[0]];
+                const unidad = getField(row, ['UNIDAD']) || Object.values(row)[0];
                 if (!unidad) return;
 
-                const inv = parseNum(row['N° Inv. Con PIM'] || row.Inv_Con_PIM);
-                const pim = parseNum(row['PIM (S/)'] || row.PIM);
-                const cert = parseNum(row['Certificado (S/)'] || row.Certificado);
-                const comp = parseNum(row['Comp. Anual (S/)'] || row['Comp. Anual'] || row.Comp_Anual);
-                const dev = parseNum(row['Devengado (S/)'] || row.Devengado);
-                const gir = parseNum(row['Girado (S/)'] || row.Girado);
+                const inv = parseNum(getField(row, ['N°_INV._CON_PIM', 'INV_CON_PIM', 'N° Inv. Con PIM']));
+                const pim = parseNum(getField(row, ['PIM', 'PIM_(S/)', 'PIM (S/)']));
+                const cert = parseNum(getField(row, ['CERTIFICADO', 'CERTIFICADO_(S/)', 'Certificado (S/)']));
+                const comp = parseNum(getField(row, ['COMP._ANUAL', 'COMP_ANUAL', 'COMP._ANUAL_(S/)', 'Comp. Anual (S/)']));
+                const dev = parseNum(getField(row, ['DEVENGADO', 'DEVENGADO_(S/)', 'Devengado (S/)']));
+                const gir = parseNum(getField(row, ['GIRADO', 'GIRADO_(S/)', 'Girado (S/)']));
 
-                const progMef = parseNum(row['PROG. MEF III*'] || 0);
-                const metaProySet = parseNum(row['META PROYECTADA SETIEMBRE AL 15/09'] || 0);
-                const ejecucionSet = parseNum(row['EJECUCIÓN'] || 0);
-                const avMetaMef = row['AVANCE META MEF*'] || '-';
-                const avMetaProy = row['AVANCE META PROYECTADA SETIEMBRE AL 15/09'] || '-';
-                const pendienteEjec = parseNum(row['Pendiente de ejecutar de acuerdo a últ. meta proyectada'] || 0);
-                const puestoMeta = row['PUESTO (Meta MEF III*)'] || '-';
+                const progMef = parseNum(getField(row, ['PROG._MEF_III*', 'PROG. MEF III*']) || 0);
+                const metaProySet = parseNum(getField(row, ['META_PROYECTADA_SETIEMBRE_AL_15/09', 'META PROYECTADA SETIEMBRE AL 15/09']) || 0);
+                const ejecucionSet = parseNum(getField(row, ['EJECUCION', 'EJECUCIÓN']) || 0);
+                const avMetaMef = getField(row, ['AVANCE_META_MEF*', 'AVANCE META MEF*']) || '-';
+                const avMetaProy = getField(row, ['AVANCE_META_PROYECTADA_SETIEMBRE_AL_15/09', 'AVANCE META PROYECTADA SETIEMBRE AL 15/09']) || '-';
+                const pendienteEjec = parseNum(getField(row, ['PENDIENTE_DE_EJECUTAR_DE_ACUERDO_A_ULT._META_PROYECTADA', 'Pendiente de ejecutar de acuerdo a últ. meta proyectada']) || 0);
+                const puestoMeta = getField(row, ['PUESTO_(META_MEF_III*)', 'PUESTO (Meta MEF III*)']) || '-';
 
                 const isTotalRow = String(unidad).toUpperCase().includes('TOTAL');
                 if (!isTotalRow) {
@@ -931,11 +994,11 @@
                     if (inv > 0) sumInv = inv;
                 }
 
-                let rawPct = row['% Avance (DEV/PIM)'] || row['% Avance'] || (pim > 0 ? (dev / pim) * 100 : 0);
-                const badgeInfo = getBadgeStyle(rawPct, true);
+                const rawPct = getField(row, ['AVANCE:_DEV._/_PIM_(%)', '%_AVANCE_(DEV/PIM)', '%_AVANCE', 'Avance: DEV. / PIM (%)']) ?? (pim > 0 ? (dev / pim) * 100 : 0);
+                const badgeInfo = getBadgeStyle(rawPct);
                 const dotColor = dotColors[index % dotColors.length];
 
-                tbody.innerHTML += `
+                rowsHtml.push(`
                     <tr class="hover:bg-slate-50/80 transition ${isTotalRow ? 'bg-slate-100/90 font-bold border-t-2 border-slate-300' : ''}">
                         <td class="p-3.5 pl-5 font-sans ${isTotalRow ? 'font-extrabold text-slate-950' : 'font-bold text-slate-800'} flex items-center gap-2.5">
                             ${!isTotalRow ? `<span class="w-2.5 h-2.5 rounded-full ${dotColor} shrink-0 shadow-sm"></span>` : ''}
@@ -958,12 +1021,14 @@
                         <td class="p-3.5 text-right">${pendienteEjec ? fmtNum(pendienteEjec) : '-'}</td>
                         <td class="p-3.5 pr-5 text-center font-extrabold">${puestoMeta}</td>
                     </tr>
-                `;
+                `);
             });
+
+            tbody.innerHTML = rowsHtml.join('');
 
             if (document.getElementById('kpi-pim')) document.getElementById('kpi-pim').innerText = 'S/ ' + fmtNum(sumPim);
             if (document.getElementById('kpi-inv-count')) document.getElementById('kpi-inv-count').innerText = fmtNum(sumInv);
-            
+
             if (document.getElementById('kpi-certificado')) document.getElementById('kpi-certificado').innerText = 'S/ ' + fmtNum(sumCert);
             const certPct = sumPim > 0 ? ((sumCert / sumPim) * 100).toFixed(1) : 0;
             if (document.getElementById('kpi-cert-pct')) document.getElementById('kpi-cert-pct').innerText = certPct + '%';
@@ -982,8 +1047,11 @@
             if (document.getElementById('kpi-girado')) document.getElementById('kpi-girado').innerText = 'S/ ' + fmtNum(sumGir);
             if (document.getElementById('kpi-gir-pct')) document.getElementById('kpi-gir-pct').innerText = (sumDev > 0 ? ((sumGir / sumDev) * 100).toFixed(1) : 0) + '%';
 
-            const activeData = data.filter(d => !String(d.Unidad || Object.values(d)[0]).toUpperCase().includes('TOTAL'));
-            const labels = activeData.map(d => d.Unidad || d[Object.keys(d)[0]]);
+            const activeData = data.filter(d => {
+                const u = getField(d, ['UNIDAD']) || Object.values(d)[0];
+                return u && !String(u).toUpperCase().includes('TOTAL');
+            });
+            const labels = activeData.map(d => getField(d, ['UNIDAD']) || Object.values(d)[0]);
 
             if (charts.units) charts.units.destroy();
             const ctxUnits = document.getElementById('unitsChart');
@@ -993,12 +1061,12 @@
                     data: {
                         labels: labels,
                         datasets: [
-                            { label: 'PIM (S/)', data: activeData.map(d => parseNum(d['PIM (S/)'] || d.PIM)), backgroundColor: '#3b82f6', borderRadius: 6 },
-                            { label: 'Devengado (S/)', data: activeData.map(d => parseNum(d['Devengado (S/)'] || d.Devengado)), backgroundColor: '#10b981', borderRadius: 6 }
+                            { label: 'PIM (S/)', data: activeData.map(d => parseNum(getField(d, ['PIM', 'PIM_(S/)']))), backgroundColor: '#3b82f6', borderRadius: 6 },
+                            { label: 'Devengado (S/)', data: activeData.map(d => parseNum(getField(d, ['DEVENGADO', 'DEVENGADO_(S/)']))), backgroundColor: '#10b981', borderRadius: 6 }
                         ]
                     },
-                    options: { 
-                        responsive: true, 
+                    options: {
+                        responsive: true,
                         maintainAspectRatio: false,
                         plugins: {
                             datalabels: {
@@ -1023,20 +1091,20 @@
                         datasets: [{
                             label: '% Avance',
                             data: activeData.map(d => {
-                                let p = parseNum(d['PIM (S/)'] || d.PIM);
-                                let v = parseNum(d['Devengado (S/)'] || d.Devengado);
-                                let val = p > 0 ? (v / p) * 100 : 0;
+                                const p = parseNum(getField(d, ['PIM', 'PIM_(S/)']));
+                                const v = parseNum(getField(d, ['DEVENGADO', 'DEVENGADO_(S/)']));
+                                const val = p > 0 ? (v / p) * 100 : 0;
                                 return val > 0 && val <= 1 ? (val * 100).toFixed(1) : val.toFixed(1);
                             }),
                             backgroundColor: activeData.map((_, i) => hexColors[i % hexColors.length]),
                             borderRadius: 6
                         }]
                     },
-                    options: { 
-                        indexAxis: 'y', 
-                        responsive: true, 
-                        maintainAspectRatio: false, 
-                        plugins: { 
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
                             legend: { display: false },
                             datalabels: {
                                 anchor: 'end',
@@ -1045,7 +1113,7 @@
                                 color: '#1e293b',
                                 formatter: (val) => val + '%'
                             }
-                        } 
+                        }
                     }
                 });
             }
@@ -1053,135 +1121,129 @@
 
         function renderSituacional(tablaData, graficoData) {
             const tbody = document.getElementById('tbody-situacional');
-            if (!tbody) return;
-            tbody.innerHTML = '';
+            if (tbody && Array.isArray(tablaData) && tablaData.length > 0) {
+                const sitRows = [];
+                tablaData.forEach(row => {
+                    const estado = getField(row, ['ESTADO_DE_INVERSION', 'ESTADO', 'Estado de Inversion']) || Object.values(row)[0];
+                    if (!estado) return;
 
-            tablaData.forEach(row => {
-                const estado = row['Estado de Inversion'] || row.Estado || row[Object.keys(row)[0]];
-                if (!estado) return;
+                    const proy = parseNum(getField(row, ['N°_PROY.', 'PROYECTOS', 'N° Proy.']));
+                    const pim = parseNum(getField(row, ['PIM_2026_(S/)', 'PIM', 'PIM 2026 (S/)']));
+                    const dev = parseNum(getField(row, ['DEVENGADO_(S/)', 'DEVENGADO', 'Devengado (S/)']));
 
-                const proy = parseNum(row['N° Proy.'] || row.Proyectos);
-                const pim = parseNum(row['PIM 2026 (S/)'] || row.PIM);
-                const dev = parseNum(row['Devengado (S/)'] || row.Devengado);
+                    const rawPct = getField(row, ['%_AVANCE_DEV/PIM', '%_AVANCE', '% Avance DEV/PIM']) ?? (pim > 0 ? (dev / pim) * 100 : 0);
+                    let numPct = parseNum(rawPct);
+                    if (numPct > 0 && numPct <= 1) numPct = numPct * 100;
+                    const pctFormatted = numPct.toFixed(1) + '%';
 
-                let rawPct = row['% Avance DEV/PIM'] || row['% Avance'] || (pim > 0 ? (dev / pim) * 100 : 0);
-                let numPct = parseNum(rawPct);
-                if (numPct > 0 && numPct <= 1) numPct = numPct * 100;
-                const pctFormatted = numPct.toFixed(1) + '%';
+                    const estadoUpper = String(estado).toUpperCase();
+                    const isTotalRow = estadoUpper.includes('TOTAL');
 
-                const estadoUpper = String(estado).toUpperCase();
-                const isTotalRow = estadoUpper.includes('TOTAL');
-
-                let dotColor = 'bg-red-500';
-                let badgeClass = 'bg-red-100 text-red-800 border-red-200';
-                if (numPct > 66) {
-                    dotColor = 'bg-emerald-500';
-                    badgeClass = 'bg-emerald-100 text-emerald-800 border-emerald-200';
-                } else if (numPct > 30 && numPct <= 66) {
-                    dotColor = 'bg-amber-500';
-                    badgeClass = 'bg-amber-100 text-amber-800 border-amber-200';
-                } else {
-                    dotColor = 'bg-red-500';
-                    badgeClass = 'bg-red-100 text-red-800 border-red-200';
-                }
-
-                const alertHtml = `<span class="inline-flex items-center gap-1.5 border px-2.5 py-1 rounded-full text-xs font-bold shadow-sm ${badgeClass}"><span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span>${pctFormatted}</span>`;
-
-                let rowHighlight = '';
-                if (isTotalRow) {
-                    rowHighlight = 'bg-slate-100/90 font-bold border-t-2 border-slate-300 text-slate-950';
-                }
-
-                tbody.innerHTML += `
-                    <tr class="hover:bg-slate-50/80 transition ${rowHighlight}">
-                        <td class="p-3.5 pl-5 font-sans ${isTotalRow ? 'font-extrabold text-slate-950 text-sm' : 'font-bold text-slate-800'}">
-                            ${estado}
-                        </td>
-                        <td class="p-3.5 text-center font-sans ${isTotalRow ? 'font-extrabold text-slate-950 text-sm' : ''}">${proy ? fmtNum(proy) : '-'}</td>
-                        <td class="p-3.5 text-right ${isTotalRow ? 'font-extrabold text-slate-950 text-sm' : ''}">${pim ? fmtNum(pim) : '-'}</td>
-                        <td class="p-3.5 text-right font-medium ${isTotalRow ? 'font-extrabold text-slate-950 text-sm' : ''}">${dev ? fmtNum(dev) : '-'}</td>
-                        <td class="p-3.5 pr-5 text-center font-sans">
-                            ${isTotalRow ? `<span class="bg-slate-900 text-white font-bold px-3 py-1 rounded-full text-xs shadow-sm">${pctFormatted}</span>` : alertHtml}
-                        </td>
-                    </tr>
-                `;
-            });
-
-            // Procesamiento de datos y formateo de fechas a dd/mm/aaaa
-            rawCulminadosData = graficoData.map(row => {
-                const cui = row['CUI'] || row[Object.keys(row)[0]] || '-';
-                const ut = row['UT'] || row[Object.keys(row)[1]] || '-';
-                const departamento = String(row['DEPARTAMENTO'] || row['Departamento'] || row[Object.keys(row)[2]] || '-').trim().toUpperCase();
-                const estado = row['ESTADO'] || row['Estado'] || row[Object.keys(row)[3]] || '-';
-                const rawFecha = row['FECHA TÉRMINO REAL'] || row['FECHA_TÉRMINO_REAL'] || row['FECHA_TERMINO_REAL'] || row[Object.keys(row)[4]] || '';
-
-                let monthIndex = -1;
-                let fechaFormateada = '-';
-                const str = String(rawFecha).trim();
-
-                if (str.startsWith('Date(')) {
-                    const matchDate = str.match(/Date\((\d+),\s*(\d+),\s*(\d+)\)/);
-                    if (matchDate) {
-                        const y = matchDate[1];
-                        const m = parseInt(matchDate[2], 10);
-                        const d = matchDate[3].padStart(2, '0');
-                        monthIndex = m;
-                        fechaFormateada = `${d}/${String(m + 1).padStart(2, '0')}/${y}`;
+                    let dotColor = 'bg-red-500';
+                    let badgeClass = 'bg-red-100 text-red-800 border-red-200';
+                    if (numPct > 66) {
+                        dotColor = 'bg-emerald-500';
+                        badgeClass = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+                    } else if (numPct > 30 && numPct <= 66) {
+                        dotColor = 'bg-amber-500';
+                        badgeClass = 'bg-amber-100 text-amber-800 border-amber-200';
                     }
-                } else if (str.includes('/')) {
-                    const parts = str.split('/');
-                    if (parts.length === 3) {
-                        let p1 = parts[0].padStart(2, '0');
-                        let p2 = parts[1].padStart(2, '0');
-                        let p3 = parts[2];
-                        if (p3.length === 2) p3 = '20' + p3;
-                        
-                        let mVal = parseInt(p2, 10);
-                        if (mVal >= 1 && mVal <= 12) {
-                            monthIndex = mVal - 1;
-                            fechaFormateada = `${p1}/${p2}/${p3}`;
-                        } else {
-                            let mValAlt = parseInt(p1, 10);
-                            if (mValAlt >= 1 && mValAlt <= 12) {
-                                monthIndex = mValAlt - 1;
-                                fechaFormateada = `${p2}/${p1}/${p3}`;
-                            }
-                        }
-                    }
-                } else if (str.includes('-')) {
-                    const parts = str.split('-');
-                    if (parts.length === 3) {
-                        let p1 = parts[0];
-                        let p2 = parts[1].padStart(2, '0');
-                        let p3 = parts[2];
-                        if (p1.length === 4) {
-                            let mVal = parseInt(p2, 10);
-                            if (mVal >= 1 && mVal <= 12) {
-                                monthIndex = mVal - 1;
-                                fechaFormateada = `${p3.padStart(2, '0')}/${p2}/${p1}`;
-                            }
-                        } else {
-                            let mVal = parseInt(p2, 10);
-                            if (mVal >= 1 && mVal <= 12) {
-                                monthIndex = mVal - 1;
-                                let yr = p3.length === 2 ? '20' + p3 : p3;
-                                fechaFormateada = `${p1.padStart(2, '0')}/${p2}/${yr}`;
-                            }
-                        }
-                    }
-                }
 
-                return { cui, ut, departamento, estado, fechaTermino: fechaFormateada, monthIndex };
-            }).filter(d => d.cui !== '-' && d.cui !== null && d.cui !== undefined);
+                    const alertHtml = `<span class="inline-flex items-center gap-1.5 border px-2.5 py-1 rounded-full text-xs font-bold shadow-sm ${badgeClass}"><span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span>${pctFormatted}</span>`;
+                    const rowHighlight = isTotalRow ? 'bg-slate-100/90 font-bold border-t-2 border-slate-300 text-slate-950' : '';
 
-            // Cargar selector de departamentos único
-            const departamentosUnicos = [...new Set(rawCulminadosData.map(d => d.departamento))].filter(d => d && d !== '-').sort();
-            const selectDepCulm = document.getElementById('filter-dep-culminacion');
-            if (selectDepCulm) {
-                selectDepCulm.innerHTML = '<option value="">Todos los Departamentos</option>' + departamentosUnicos.map(dep => `<option value="${dep}">${dep}</option>`).join('');
+                    sitRows.push(`
+                        <tr class="hover:bg-slate-50/80 transition ${rowHighlight}">
+                            <td class="p-3.5 pl-5 font-sans ${isTotalRow ? 'font-extrabold text-slate-950 text-sm' : 'font-bold text-slate-800'}">${estado}</td>
+                            <td class="p-3.5 text-center font-sans ${isTotalRow ? 'font-extrabold text-slate-950 text-sm' : ''}">${proy ? fmtNum(proy) : '-'}</td>
+                            <td class="p-3.5 text-right ${isTotalRow ? 'font-extrabold text-slate-950 text-sm' : ''}">${pim ? fmtNum(pim) : '-'}</td>
+                            <td class="p-3.5 text-right font-medium ${isTotalRow ? 'font-extrabold text-slate-950 text-sm' : ''}">${dev ? fmtNum(dev) : '-'}</td>
+                            <td class="p-3.5 pr-5 text-center font-sans">
+                                ${isTotalRow ? `<span class="bg-slate-900 text-white font-bold px-3 py-1 rounded-full text-xs shadow-sm">${pctFormatted}</span>` : alertHtml}
+                            </td>
+                        </tr>
+                    `);
+                });
+                tbody.innerHTML = sitRows.join('');
             }
 
-            actualizarVistaCulminados();
+            if (Array.isArray(graficoData) && graficoData.length > 0) {
+                rawCulminadosData = graficoData.map(row => {
+                    const cui = getField(row, ['CUI']) ?? Object.values(row)[0] ?? '-';
+                    const ut = getField(row, ['UT']) ?? Object.values(row)[1] ?? '-';
+                    const departamento = String(getField(row, ['DEPARTAMENTO']) ?? Object.values(row)[2] ?? '-').trim().toUpperCase();
+                    const estado = getField(row, ['ESTADO']) ?? Object.values(row)[3] ?? '-';
+                    const rawFecha = getField(row, ['FECHA_TERMINO_REAL', 'FECHA TÉRMINO REAL']) ?? Object.values(row)[4] ?? '';
+
+                    let monthIndex = -1;
+                    let fechaFormateada = '-';
+                    const str = String(rawFecha).trim();
+
+                    if (str.startsWith('Date(')) {
+                        const matchDate = str.match(/Date\((\d+),\s*(\d+),\s*(\d+)\)/);
+                        if (matchDate) {
+                            const y = matchDate[1];
+                            const m = parseInt(matchDate[2], 10);
+                            const d = matchDate[3].padStart(2, '0');
+                            monthIndex = m;
+                            fechaFormateada = `${d}/${String(m + 1).padStart(2, '0')}/${y}`;
+                        }
+                    } else if (str.includes('/')) {
+                        const parts = str.split('/');
+                        if (parts.length === 3) {
+                            let p1 = parts[0].padStart(2, '0');
+                            let p2 = parts[1].padStart(2, '0');
+                            let p3 = parts[2];
+                            if (p3.length === 2) p3 = '20' + p3;
+
+                            const mVal = parseInt(p2, 10);
+                            if (mVal >= 1 && mVal <= 12) {
+                                monthIndex = mVal - 1;
+                                fechaFormateada = `${p1}/${p2}/${p3}`;
+                            } else {
+                                const mValAlt = parseInt(p1, 10);
+                                if (mValAlt >= 1 && mValAlt <= 12) {
+                                    monthIndex = mValAlt - 1;
+                                    fechaFormateada = `${p2}/${p1}/${p3}`;
+                                }
+                            }
+                        }
+                    } else if (str.includes('-')) {
+                        const parts = str.split('-');
+                        if (parts.length === 3) {
+                            const p1 = parts[0];
+                            const p2 = parts[1].padStart(2, '0');
+                            const p3 = parts[2];
+                            if (p1.length === 4) {
+                                const mVal = parseInt(p2, 10);
+                                if (mVal >= 1 && mVal <= 12) {
+                                    monthIndex = mVal - 1;
+                                    fechaFormateada = `${p3.padStart(2, '0')}/${p2}/${p1}`;
+                                }
+                            } else {
+                                const mVal = parseInt(p2, 10);
+                                if (mVal >= 1 && mVal <= 12) {
+                                    monthIndex = mVal - 1;
+                                    const yr = p3.length === 2 ? '20' + p3 : p3;
+                                    fechaFormateada = `${p1.padStart(2, '0')}/${p2}/${yr}`;
+                                }
+                            }
+                        }
+                    }
+
+                    return { cui, ut, departamento, estado, fechaTermino: fechaFormateada, monthIndex };
+                }).filter(d => d.cui !== '-' && d.cui !== null && d.cui !== undefined && String(d.cui).trim() !== '');
+
+                const departamentosUnicos = [...new Set(rawCulminadosData.map(d => d.departamento))].filter(d => d && d !== '-').sort();
+                const selectDepCulm = document.getElementById('filter-dep-culminacion');
+                if (selectDepCulm) {
+                    const prevVal = selectDepCulm.value;
+                    selectDepCulm.innerHTML = '<option value="">Todos los Departamentos</option>' + departamentosUnicos.map(dep => `<option value="${dep}">${dep}</option>`).join('');
+                    if (departamentosUnicos.includes(prevVal)) selectDepCulm.value = prevVal;
+                }
+
+                actualizarVistaCulminados();
+            }
         }
 
         function filterCulminados() {
@@ -1190,38 +1252,32 @@
 
         function openModalCulminadosMes(monthIndex, monthName) {
             const selectedDepVal = document.getElementById('filter-dep-culminacion').value.toUpperCase();
-            
+
             let proyectosDelMes = rawCulminadosData.filter(item => item.monthIndex === monthIndex);
-            if (selectedDepVal !== "") {
+            if (selectedDepVal !== '') {
                 proyectosDelMes = proyectosDelMes.filter(item => item.departamento === selectedDepVal);
             }
 
-            document.getElementById('modal-mes-title').innerText = `Proyectos Culminados en ${monthName} 2026`;
-            
-            let depTexto = selectedDepVal !== "" ? ` | Depto: ${selectedDepVal}` : '';
+            document.getElementById('modal-mes-title').innerText = `Proyectos Culminados en ${monthName}`;
+            const depTexto = selectedDepVal !== '' ? ` | Depto: ${selectedDepVal}` : '';
             document.getElementById('modal-subheading').innerText = `Total de proyectos culminados: ${proyectosDelMes.length}${depTexto}`;
 
             const tbodyModal = document.getElementById('tbody-modal-culminados');
-            tbodyModal.innerHTML = '';
-
             if (proyectosDelMes.length === 0) {
                 tbodyModal.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400 font-medium">No hay proyectos registrados para este mes con los filtros actuales.</td></tr>`;
             } else {
-                proyectosDelMes.forEach(row => {
-                    tbodyModal.innerHTML += `
-                        <tr class="hover:bg-slate-50 transition">
-                            <td class="p-3.5 pl-5 font-bold text-slate-900">${row.cui}</td>
-                            <td class="p-3.5 text-center"><span class="bg-sky-50 text-sky-700 border border-sky-100 px-2.5 py-1 rounded-lg font-semibold shadow-sm">${row.ut}</span></td>
-                            <td class="p-3.5 font-sans text-slate-700">${row.departamento}</td>
-                            <td class="p-3.5 font-sans text-emerald-700 font-semibold">${row.estado}</td>
-                            <td class="p-3.5 pr-5 text-right font-sans text-slate-600">${row.fechaTermino}</td>
-                        </tr>
-                    `;
-                });
+                tbodyModal.innerHTML = proyectosDelMes.map(row => `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="p-3.5 pl-5 font-bold text-slate-900">${row.cui}</td>
+                        <td class="p-3.5 text-center"><span class="bg-sky-50 text-sky-700 border border-sky-100 px-2.5 py-1 rounded-lg font-semibold shadow-sm">${row.ut}</span></td>
+                        <td class="p-3.5 font-sans text-slate-700">${row.departamento}</td>
+                        <td class="p-3.5 font-sans text-emerald-700 font-semibold">${row.estado}</td>
+                        <td class="p-3.5 pr-5 text-right font-sans text-slate-600">${row.fechaTermino}</td>
+                    </tr>
+                `).join('');
             }
 
-            const modal = document.getElementById('modal-culminados-mes');
-            modal.classList.remove('hidden');
+            document.getElementById('modal-culminados-mes').classList.remove('hidden');
         }
 
         function closeModalCulminados() {
@@ -1233,13 +1289,12 @@
             const selectedDepVal = document.getElementById('filter-dep-culminacion').value.toUpperCase();
             const monthNames = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Setiembre', 'Octubre', 'Noviembre', 'Diciembre'];
             const monthShortNames = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Set', 'Oct', 'Nov', 'Dic'];
-            
-            let datosParaGrafico = rawCulminadosData;
-            if (selectedDepVal !== "") {
-                datosParaGrafico = rawCulminadosData.filter(item => item.departamento === selectedDepVal);
-            }
 
-            let monthlyCounts = new Array(12).fill(0);
+            const datosParaGrafico = selectedDepVal !== ''
+                ? rawCulminadosData.filter(item => item.departamento === selectedDepVal)
+                : rawCulminadosData;
+
+            const monthlyCounts = new Array(12).fill(0);
             datosParaGrafico.forEach(item => {
                 if (item.monthIndex >= 0 && item.monthIndex < 12) {
                     monthlyCounts[item.monthIndex]++;
@@ -1247,40 +1302,38 @@
             });
 
             let filtradosParaTabla = rawCulminadosData;
-            if (selectedMesVal !== "") {
+            if (selectedMesVal !== '') {
                 const mIdx = parseInt(selectedMesVal, 10);
                 filtradosParaTabla = filtradosParaTabla.filter(item => item.monthIndex === mIdx);
             }
-            if (selectedDepVal !== "") {
+            if (selectedDepVal !== '') {
                 filtradosParaTabla = filtradosParaTabla.filter(item => item.departamento === selectedDepVal);
             }
 
             const tbodyCulm = document.getElementById('tbody-culminados');
-            if (tbodyCulm) {
-                tbodyCulm.innerHTML = '';
-                document.getElementById('culminados-count').innerText = filtradosParaTabla.length;
+            const countEl = document.getElementById('culminados-count');
+            if (countEl) countEl.innerText = filtradosParaTabla.length;
 
+            if (tbodyCulm) {
                 if (filtradosParaTabla.length === 0) {
                     tbodyCulm.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400 font-medium">No se encontraron proyectos registrados con los filtros seleccionados.</td></tr>`;
                 } else {
-                    filtradosParaTabla.forEach(row => {
-                        tbodyCulm.innerHTML += `
-                            <tr class="hover:bg-slate-50/80 transition">
-                                <td class="p-3.5 pl-5 font-bold text-slate-800">${row.cui}</td>
-                                <td class="p-3.5 font-sans"><span class="bg-sky-50 text-sky-700 border border-sky-100 px-2.5 py-1 rounded-lg font-semibold shadow-sm">${row.ut}</span></td>
-                                <td class="p-3.5 font-sans text-slate-600">${row.departamento}</td>
-                                <td class="p-3.5 font-sans text-emerald-700 font-semibold">${row.estado}</td>
-                                <td class="p-3.5 pr-5 text-right font-sans text-slate-600">${row.fechaTermino}</td>
-                            </tr>
-                        `;
-                    });
+                    tbodyCulm.innerHTML = filtradosParaTabla.map(row => `
+                        <tr class="hover:bg-slate-50/80 transition">
+                            <td class="p-3.5 pl-5 font-bold text-slate-800">${row.cui}</td>
+                            <td class="p-3.5 font-sans"><span class="bg-sky-50 text-sky-700 border border-sky-100 px-2.5 py-1 rounded-lg font-semibold shadow-sm">${row.ut}</span></td>
+                            <td class="p-3.5 font-sans text-slate-600">${row.departamento}</td>
+                            <td class="p-3.5 font-sans text-emerald-700 font-semibold">${row.estado}</td>
+                            <td class="p-3.5 pr-5 text-right font-sans text-slate-600">${row.fechaTermino}</td>
+                        </tr>
+                    `).join('');
                 }
             }
 
             if (charts.statusMonthlyCulminados) charts.statusMonthlyCulminados.destroy();
             const ctxMonthlyCulminados = document.getElementById('statusMonthlyCulminadosChart');
             if (ctxMonthlyCulminados) {
-                const backgroundColors = monthShortNames.map((_, idx) => (selectedMesVal === "" || parseInt(selectedMesVal, 10) === idx) ? '#10b981' : '#cbd5e1');
+                const backgroundColors = monthShortNames.map((_, idx) => (selectedMesVal === '' || parseInt(selectedMesVal, 10) === idx) ? '#10b981' : '#cbd5e1');
 
                 charts.statusMonthlyCulminados = new Chart(ctxMonthlyCulminados.getContext('2d'), {
                     type: 'bar',
@@ -1293,18 +1346,17 @@
                             borderRadius: 6
                         }]
                     },
-                    options: { 
-                        responsive: true, 
+                    options: {
+                        responsive: true,
                         maintainAspectRatio: false,
                         onClick: (event, elements) => {
                             if (elements && elements.length > 0) {
                                 const index = elements[0].index;
-                                const monthName = monthNames[index];
-                                openModalCulminadosMes(index, monthName);
+                                openModalCulminadosMes(index, monthNames[index]);
                             }
                         },
                         onHover: (event, chartElement) => {
-                            event.native.target.style.cursor = chartElement[0] ? 'pointer' : 'default';
+                            event.native.target.style.cursor = chartElement && chartElement.length ? 'pointer' : 'default';
                         },
                         plugins: {
                             legend: { display: false },
@@ -1329,12 +1381,12 @@
 
         function renderProyectos(data) {
             rawProyectosData = data.filter(d => {
-                const cui = d.CUI || d[Object.keys(d)[0]];
+                const cui = getField(d, ['CUI']) ?? Object.values(d)[0];
                 return cui !== null && cui !== undefined && String(cui).trim() !== '';
             });
 
-            const uts = [...new Set(rawProyectosData.map(d => d.UT || d.ut || 'N/D'))].filter(Boolean).sort();
-            const deps = [...new Set(rawProyectosData.map(d => d.DEPARTAMENTO || d.Departamento || d.departamento || 'N/D'))].filter(Boolean).sort();
+            const uts = [...new Set(rawProyectosData.map(d => String(getField(d, ['UT']) || 'N/D').trim()))].filter(Boolean).sort();
+            const deps = [...new Set(rawProyectosData.map(d => String(getField(d, ['DEPARTAMENTO']) || 'N/D').trim()))].filter(Boolean).sort();
 
             const selectUt = document.getElementById('filter-ut');
             const selectDep = document.getElementById('filter-dep');
@@ -1346,19 +1398,22 @@
                 selectDep.innerHTML = '<option value="">Todos los Departamentos</option>' + deps.map(d => `<option value="${d}">${d}</option>`).join('');
             }
 
-            updateProyectosView(rawProyectosData);
+            filteredProyectosData = rawProyectosData.slice();
+            paginaActual = 1;
+            renderProyectosTablePage();
+            renderProyectosCharts(filteredProyectosData);
         }
 
-        function filterProyectosTable() {
+        function getFilteredProyectos() {
             const utVal = document.getElementById('filter-ut').value.toUpperCase();
             const depVal = document.getElementById('filter-dep').value.toUpperCase();
             const searchVal = document.getElementById('filter-search').value.toUpperCase();
 
-            const filtered = rawProyectosData.filter(d => {
-                const cui = String(d.CUI || d.cui || '').toUpperCase();
-                const nombre = String(d['NOMBRE CORTO'] || d.Nombre_Corto || d.nombre_corto || '').toUpperCase();
-                const ut = String(d.UT || d.ut || '').toUpperCase();
-                const dep = String(d.DEPARTAMENTO || d.Departamento || d.departamento || '').toUpperCase();
+            return rawProyectosData.filter(d => {
+                const cui = String(getField(d, ['CUI']) || '').toUpperCase();
+                const nombre = String(getField(d, ['NOMBRE_CORTO', 'NOMBRE CORTO']) || '').toUpperCase();
+                const ut = String(getField(d, ['UT']) || '').toUpperCase();
+                const dep = String(getField(d, ['DEPARTAMENTO']) || '').toUpperCase();
 
                 const matchUt = !utVal || ut === utVal;
                 const matchDep = !depVal || dep === depVal;
@@ -1366,67 +1421,73 @@
 
                 return matchUt && matchDep && matchSearch;
             });
+        }
 
+        function filterProyectosTable() {
+            filteredProyectosData = getFilteredProyectos();
             paginaActual = 1;
-            updateProyectosView(filtered);
+            renderProyectosTablePage();
+            renderProyectosCharts(filteredProyectosData);
         }
 
         function resetProyectosFilters() {
             document.getElementById('filter-ut').value = '';
             document.getElementById('filter-dep').value = '';
             document.getElementById('filter-search').value = '';
+            filteredProyectosData = rawProyectosData.slice();
             paginaActual = 1;
-            updateProyectosView(rawProyectosData);
+            renderProyectosTablePage();
+            renderProyectosCharts(filteredProyectosData);
         }
 
-        function updateProyectosView(dataToDisplay) {
+        function renderProyectosTablePage() {
             const tbody = document.getElementById('tbody-proyectos');
             if (!tbody) return;
-            tbody.innerHTML = '';
 
-            if (document.getElementById('proyectos-count')) {
-                document.getElementById('proyectos-count').innerText = dataToDisplay.length;
-            }
+            const countEl = document.getElementById('proyectos-count');
+            if (countEl) countEl.innerText = filteredProyectosData.length;
 
-            const totalPaginas = Math.ceil(dataToDisplay.length / proyectosPorPagina) || 1;
+            const totalPaginas = Math.ceil(filteredProyectosData.length / proyectosPorPagina) || 1;
             if (paginaActual > totalPaginas) paginaActual = totalPaginas;
             if (paginaActual < 1) paginaActual = 1;
 
             const inicio = (paginaActual - 1) * proyectosPorPagina;
-            const fin = inicio + proyectosPorPagina;
-            const proyectosPaginados = dataToDisplay.slice(inicio, fin);
+            const proyectosPaginados = filteredProyectosData.slice(inicio, inicio + proyectosPorPagina);
 
-            proyectosPaginados.forEach(row => {
-                const cui = row.CUI || row.cui || '-';
-                const nombreCorto = row['NOMBRE CORTO'] || row.Nombre_Corto || row.nombre_corto || '-';
-                const ut = row.UT || row.ut || '-';
-                const departamento = row.DEPARTAMENTO || row.Departamento || row.departamento || '-';
-                const pim2026 = parseNum(row.PIM2026 || row.PIM || 0);
-                const devAcum = parseNum(row['Dev.Acum'] || row.Dev_Acum || 0);
-                const mefSet = parseNum(row['MEF SET'] || row.MEF_SET || 0);
-                const proySet = parseNum(row['PROY SET'] || row.PROY_SET || 0);
-                const devengSet = parseNum(row['DEVENG SET'] || row.DEVENG_SET || 0);
+            if (proyectosPaginados.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" class="p-6 text-center text-slate-400 font-medium">No se encontraron proyectos con los filtros seleccionados.</td></tr>`;
+            } else {
+                tbody.innerHTML = proyectosPaginados.map(row => {
+                    const cui = getField(row, ['CUI']) || '-';
+                    const nombreCorto = getField(row, ['NOMBRE_CORTO', 'NOMBRE CORTO']) || '-';
+                    const ut = getField(row, ['UT']) || '-';
+                    const departamento = getField(row, ['DEPARTAMENTO']) || '-';
+                    const pim2026 = parseNum(getField(row, ['PIM2026', 'PIM']) || 0);
+                    const devAcum = parseNum(getField(row, ['DEV.ACUM', 'DEV_ACUM', 'Dev.Acum']) || 0);
+                    const mefSet = parseNum(getField(row, ['MEF_SET', 'MEF SET']) || 0);
+                    const proySet = parseNum(getField(row, ['PROY_SET', 'PROY SET']) || 0);
+                    const devengSet = parseNum(getField(row, ['DEVENG_SET', 'DEVENG SET']) || 0);
 
-                tbody.innerHTML += `
-                    <tr class="hover:bg-slate-50/80 transition">
-                        <td class="p-3.5 pl-5 font-bold text-slate-800">${cui}</td>
-                        <td class="p-3.5 font-sans text-slate-700 max-w-xs truncate" title="${nombreCorto}">${nombreCorto}</td>
-                        <td class="p-3.5 text-center font-sans"><span class="bg-sky-50 text-sky-700 border border-sky-100 px-2.5 py-1 rounded-lg font-semibold shadow-sm">${ut}</span></td>
-                        <td class="p-3.5 font-sans text-slate-600">${departamento}</td>
-                        <td class="p-3.5 text-right font-bold text-slate-900">${pim2026 ? fmtNum(pim2026) : '-'}</td>
-                        <td class="p-3.5 text-right font-extrabold text-emerald-700">${devAcum ? fmtNum(devAcum) : '-'}</td>
-                        <td class="p-3.5 text-right text-slate-600">${mefSet ? fmtNum(mefSet) : '-'}</td>
-                        <td class="p-3.5 text-right text-amber-600 font-semibold">${proySet ? fmtNum(proySet) : '-'}</td>
-                        <td class="p-3.5 pr-5 text-right text-emerald-600 font-semibold">${devengSet ? fmtNum(devengSet) : '-'}</td>
-                    </tr>
-                `;
-            });
+                    return `
+                        <tr class="hover:bg-slate-50/80 transition">
+                            <td class="p-3.5 pl-5 font-bold text-slate-800">${cui}</td>
+                            <td class="p-3.5 font-sans text-slate-700 max-w-xs truncate" title="${nombreCorto}">${nombreCorto}</td>
+                            <td class="p-3.5 text-center font-sans"><span class="bg-sky-50 text-sky-700 border border-sky-100 px-2.5 py-1 rounded-lg font-semibold shadow-sm">${ut}</span></td>
+                            <td class="p-3.5 font-sans text-slate-600">${departamento}</td>
+                            <td class="p-3.5 text-right font-bold text-slate-900">${pim2026 ? fmtNum(pim2026) : '-'}</td>
+                            <td class="p-3.5 text-right font-extrabold text-emerald-700">${devAcum ? fmtNum(devAcum) : '-'}</td>
+                            <td class="p-3.5 text-right text-slate-600">${mefSet ? fmtNum(mefSet) : '-'}</td>
+                            <td class="p-3.5 text-right text-amber-600 font-semibold">${proySet ? fmtNum(proySet) : '-'}</td>
+                            <td class="p-3.5 pr-5 text-right text-emerald-600 font-semibold">${devengSet ? fmtNum(devengSet) : '-'}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
 
-            renderPaginacionControles(totalPaginas, dataToDisplay);
-            renderProyectosCharts(dataToDisplay);
+            renderPaginacionControles(totalPaginas);
         }
 
-        function renderPaginacionControles(totalPaginas, dataToDisplay) {
+        function renderPaginacionControles(totalPaginas) {
             const contenedorPaginacion = document.getElementById('paginacion-controles');
             if (!contenedorPaginacion) return;
 
@@ -1444,48 +1505,36 @@
         }
 
         function cambiarPagina(direccion) {
-            paginaActual += direccion;
-            const utVal = document.getElementById('filter-ut').value.toUpperCase();
-            const depVal = document.getElementById('filter-dep').value.toUpperCase();
-            const searchVal = document.getElementById('filter-search').value.toUpperCase();
-
-            const filtered = rawProyectosData.filter(d => {
-                const cui = String(d.CUI || d.cui || '').toUpperCase();
-                const nombre = String(d['NOMBRE CORTO'] || d.Nombre_Corto || d.nombre_corto || '').toUpperCase();
-                const ut = String(d.UT || d.ut || '').toUpperCase();
-                const dep = String(d.DEPARTAMENTO || d.Departamento || d.departamento || '').toUpperCase();
-
-                const matchUt = !utVal || ut === utVal;
-                const matchDep = !depVal || dep === depVal;
-                const matchSearch = !searchVal || cui.includes(searchVal) || nombre.includes(searchVal);
-
-                return matchUt && matchDep && matchSearch;
-            });
-
-            updateProyectosView(filtered);
+            const totalPaginas = Math.ceil(filteredProyectosData.length / proyectosPorPagina) || 1;
+            const nuevaPagina = paginaActual + direccion;
+            if (nuevaPagina >= 1 && nuevaPagina <= totalPaginas) {
+                paginaActual = nuevaPagina;
+                renderProyectosTablePage();
+            }
         }
 
         function renderProyectosCharts(data) {
-            let deptMap = {};
+            const deptMap = {};
+            const utMap = {};
+
             data.forEach(d => {
-                let dep = d.DEPARTAMENTO || d.Departamento || d.departamento || 'OTRO';
+                const dep = String(getField(d, ['DEPARTAMENTO']) || 'OTRO').trim();
+                const ut = String(getField(d, ['UT']) || 'N/D').trim();
+
                 if (!deptMap[dep]) deptMap[dep] = { pim: 0, dev: 0 };
-                deptMap[dep].pim += parseNum(d.PIM2026 || d.PIM || 0);
-                deptMap[dep].dev += parseNum(d['Dev.Acum'] || d.Dev_Acum || 0);
+                deptMap[dep].pim += parseNum(getField(d, ['PIM2026', 'PIM']) || 0);
+                deptMap[dep].dev += parseNum(getField(d, ['DEV.ACUM', 'DEV_ACUM', 'Dev.Acum']) || 0);
+
+                utMap[ut] = (utMap[ut] || 0) + 1;
             });
 
-            let deptArray = Object.keys(deptMap).map(dep => ({
-                dep,
-                pim: deptMap[dep].pim,
-                dev: deptMap[dep].dev
-            }));
-
-            deptArray.sort((a, b) => b.pim - a.pim);
-            let allDepts = deptArray;
+            const allDepts = Object.keys(deptMap)
+                .map(dep => ({ dep, pim: deptMap[dep].pim, dev: deptMap[dep].dev }))
+                .sort((a, b) => b.pim - a.pim);
 
             const deptChartContainer = document.getElementById('dept-chart-container');
             if (deptChartContainer) {
-                const dynamicHeight = Math.max(450, allDepts.length * 28);
+                const dynamicHeight = Math.min(900, Math.max(450, allDepts.length * 28));
                 deptChartContainer.style.height = dynamicHeight + 'px';
             }
 
@@ -1522,24 +1571,18 @@
                                     autoSkip: false
                                 }
                             },
-                            x: { 
-                                ticks: { 
-                                    callback: function(value) { return 'S/ ' + (value / 1000000).toFixed(0) + 'M'; } 
-                                } 
+                            x: {
+                                ticks: {
+                                    callback: function(value) { return 'S/ ' + (value / 1000000).toFixed(0) + 'M'; }
+                                }
                             }
                         }
                     }
                 });
             }
 
-            let utMap = {};
-            data.forEach(d => {
-                let ut = d.UT || d.ut || 'N/D';
-                utMap[ut] = (utMap[ut] || 0) + 1;
-            });
-
-            let utLabels = Object.keys(utMap);
-            let utCounts = utLabels.map(u => utMap[u]);
+            const utLabels = Object.keys(utMap);
+            const utCounts = utLabels.map(u => utMap[u]);
 
             if (charts.proyectosUt) charts.proyectosUt.destroy();
             const ctxUt = document.getElementById('proyectosUtChart');
@@ -1571,13 +1614,13 @@
                         scales: {
                             y: {
                                 beginAtZero: true,
-                                ticks: { 
+                                ticks: {
                                     precision: 0,
                                     font: { size: 11 }
                                 }
                             },
                             x: {
-                                ticks: { 
+                                ticks: {
                                     font: { size: 11 }
                                 }
                             }
@@ -1588,17 +1631,21 @@
         }
 
         function filterStatusTable() {
-            const filter = document.getElementById("statusFilterInput").value.toUpperCase();
-            const trs = document.getElementById("statusTable").querySelectorAll("tbody tr");
+            const filter = document.getElementById('statusFilterInput').value.toUpperCase();
+            const trs = document.getElementById('statusTable').querySelectorAll('tbody tr');
             trs.forEach(tr => {
-                const td = tr.getElementsByTagName("td")[0];
+                const td = tr.getElementsByTagName('td')[0];
                 if (td) {
-                    tr.style.display = (td.textContent || td.innerText).toUpperCase().indexOf(filter) > -1 ? "" : "none";
+                    tr.style.display = (td.textContent || td.innerText).toUpperCase().indexOf(filter) > -1 ? '' : 'none';
                 }
             });
         }
 
-        window.onload = loadDashboardData;
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadDashboardData);
+        } else {
+            loadDashboardData();
+        }
     </script>
 </body>
 </html>
